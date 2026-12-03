@@ -30,8 +30,11 @@ PROMPT='%{%f%b%k%}$(build_prompt)
 
 # Use vim keybindings
 bindkey -v
-# Option+Backspace deletes the previous word, like Ctrl+W
-bindkey -M viins '^[^?' vi-backward-kill-word
+# Ctrl+W and Option+Backspace delete the previous word
+bindkey -M viins '^W' backward-kill-word
+bindkey -M viins '^[^?' backward-kill-word
+# Option+Backspace does nothing in normal mode
+bindkey -M vicmd '^[^?' beep
 # fix history not working in vim mode
 #bindkey '^r' history-incremental-search-backward
 
