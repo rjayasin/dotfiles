@@ -35,6 +35,22 @@ bindkey -M viins '^W' backward-kill-word
 bindkey -M viins '^[^?' backward-kill-word
 # Option+Backspace does nothing in normal mode
 bindkey -M vicmd '^[^?' beep
+# Switch to normal mode 10 ms after Esc instead of 0.4 s
+KEYTIMEOUT=1
+# Block cursor in normal mode, bar cursor in insert mode
+autoload -Uz add-zle-hook-widget add-zsh-hook
+cursor-shape() {
+  if [[ $KEYMAP == vicmd ]]; then
+    print -n '\e[2 q'
+  else
+    print -n '\e[6 q'
+  fi
+}
+add-zle-hook-widget keymap-select cursor-shape
+add-zle-hook-widget line-init cursor-shape
+# Programs like vim start with the block cursor
+cursor-block() { print -n '\e[2 q' }
+add-zsh-hook preexec cursor-block
 # fix history not working in vim mode
 #bindkey '^r' history-incremental-search-backward
 
