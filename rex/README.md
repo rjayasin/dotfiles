@@ -1,7 +1,7 @@
 # Rex
 
 Settings and custom themes for the [Rex](https://rex.superlogical.com) terminal
-app (Solarized Dark, matching my Ghostty config). Key bindings live separately
+app (Solarized Dark). Key bindings live separately
 in `.config/rex/init.lua`, which `make sync` symlinks into `~/.config/rex`.
 
 Rex stores its app settings in the `com.superlogical.rex` macOS defaults domain

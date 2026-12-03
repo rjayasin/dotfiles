@@ -11,8 +11,6 @@ sync:
 	ln -sf $(PWD)/.vim/colors/monokai.vim ~/.vim/colors/monokai.vim
 	ln -sf $(PWD)/.vimrc ~/.vimrc
 	ln -sf $(PWD)/.zshrc ~/.zshrc
-	mkdir -p ~/.config/ghostty
-	ln -sf $(PWD)/.config/ghostty/config.ghostty ~/.config/ghostty/config.ghostty
 	mkdir -p ~/.config/nvim
 	ln -sf $(PWD)/.config/nvim/init.vim ~/.config/nvim/init.vim
 	mkdir -p ~/.config/rex
@@ -23,7 +21,6 @@ sync:
 clean:
 	# Keep files alphabetized
 	rm -f ~/.claude/keybindings.json
-	rm -f ~/.config/ghostty/config.ghostty
 	rm -f ~/.config/nvim/init.vim
 	rm -f ~/.config/rex/init.lua
 	rm -f ~/.gitconfig
