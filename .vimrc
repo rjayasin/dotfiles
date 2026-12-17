@@ -48,4 +48,5 @@ function! Prose()
     set nolist
     set number!
     set relativenumber!
+    let &fillchars = 'eob: '
 endfunction
